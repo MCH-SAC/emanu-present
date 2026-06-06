@@ -46,6 +46,68 @@
   .contact-card{margin:1.4rem auto 0;max-width:560px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-top:3px solid var(--red);border-radius:14px;padding:1.2rem 1.5rem}
   .cc-name{font-family:var(--display);font-size:1.35rem;color:var(--copper-soft);margin-bottom:.6rem}
   .cc-rows{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:center;color:var(--dim);font-size:.95rem}
+  /* ===== inlined process diagram (scoped under .pdg) ===== */
+  .pdg{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:1.6vh 1.6vw 3vh;
+    --customer:#CD9A4E;--waiter:#D6452F;--kitchen:#E08A3C;--bar:#5FA38F;--manager:#CBBE9E;--system:#7D9AC0;
+    --ok:#8BB85E;--build:#E0A93C;--bad:#E2543B;--manual:#9A8F7B}
+  .pdg .controls{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;margin-bottom:1.2vh;padding:.7rem .9rem;background:rgba(28,24,19,.6);border:1px solid var(--line);border-radius:12px}
+  .pdg .ctl-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .pdg .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .pdg .seg button{background:transparent;border:none;color:var(--dim);font-family:var(--body);font-weight:600;font-size:.84rem;padding:.45rem .9rem;cursor:pointer;transition:.2s}
+  .pdg .seg button.on{background:var(--copper);color:#1a1a1a}
+  .pdg .seg button:not(.on):hover{color:var(--copper-soft)}
+  .pdg #toggleAll{margin-left:auto;background:linear-gradient(180deg,#2a2118,#1c1712);border:1px solid var(--copper);color:var(--copper-soft);font-family:var(--body);font-weight:600;font-size:.84rem;padding:.5rem 1rem;border-radius:9px;cursor:pointer}
+  .pdg #toggleAll:hover{background:var(--copper);color:#1a1a1a}
+  .pdg .legends{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center;margin-bottom:1.2vh;padding:0 .2rem}
+  .pdg .legend{display:flex;flex-wrap:wrap;gap:.4rem .8rem}
+  .pdg .leg{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--dim)}
+  .pdg .status-legend{display:none;gap:.4rem .8rem;padding-left:.9rem;border-left:1px solid var(--line);flex-wrap:wrap}
+  .pdg.mode-cap .status-legend{display:flex}
+  .pdg .sdot{width:9px;height:9px;border-radius:50%;flex:none}
+  .pdg .role{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;border:1px solid var(--line);flex:none}
+  .pdg .role svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .pdg .r-customer{color:var(--customer);background:rgba(205,154,78,.12)}
+  .pdg .r-waiter{color:var(--waiter);background:rgba(214,69,47,.12)}
+  .pdg .r-kitchen{color:var(--kitchen);background:rgba(224,138,60,.12)}
+  .pdg .r-bar{color:var(--bar);background:rgba(95,163,143,.12)}
+  .pdg .r-manager{color:var(--manager);background:rgba(203,190,158,.12)}
+  .pdg .r-system{color:var(--system);background:rgba(125,154,192,.12)}
+  .pdg .flow{display:flex;align-items:flex-start;gap:.2rem}
+  .pdg .arrow{display:flex;align-items:flex-start;color:var(--faint);font-size:1.4rem;flex:none;padding:0 .1rem;margin-top:3.1rem}
+  .pdg .step{flex:1 1 0;min-width:0;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-top:3px solid var(--copper);border-radius:14px;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+  .pdg .step:hover{box-shadow:0 14px 34px rgba(0,0,0,.4);transform:translateY(-2px)}
+  .pdg .step.open{border-top-color:var(--red)}
+  .pdg .step-head{padding:.9rem .8rem;cursor:pointer;display:flex;flex-direction:column;gap:.5rem;position:relative}
+  .pdg .step-no{position:absolute;top:.5rem;right:.6rem;font-family:var(--display);color:var(--faint);font-size:1rem}
+  .pdg .emblem{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(205,154,78,.1);border:1px solid var(--line);color:var(--copper)}
+  .pdg .emblem svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .pdg .step.open .emblem{background:rgba(214,69,47,.12);color:var(--red)}
+  .pdg .step-title{font-family:var(--display);font-weight:400;font-size:.96rem;line-height:1.2;min-height:2.5em}
+  .pdg .roles-row{display:flex;gap:.25rem;flex-wrap:wrap}
+  .pdg .roles-row .role{width:21px;height:21px}.pdg .roles-row .role svg{width:12px;height:12px}
+  .pdg .chev{font-size:.68rem;color:var(--faint);display:flex;align-items:center;gap:.35rem}
+  .pdg .step.open .chev .lbl::after{content:"ซ่อนกิจกรรม"}
+  .pdg .chev .lbl::after{content:"ดูกิจกรรมย่อย"}
+  .pdg .step.open .chev .ar{transform:rotate(180deg)}.pdg .chev .ar{transition:transform .3s}
+  .pdg .subs{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease,opacity .35s ease;border-top:1px solid transparent}
+  .pdg .step:hover .subs,.pdg .step.open .subs{max-height:1100px;opacity:1;border-top-color:var(--line)}
+  .pdg .subs-inner{padding:.35rem .8rem .9rem}
+  .pdg .act{display:flex;gap:.5rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+  .pdg .act:last-child{border-bottom:none}
+  .pdg .badges{display:flex;gap:.2rem;flex:none;padding-top:.05rem}
+  .pdg .txt{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem}
+  .pdg .line{font-size:.86rem;color:var(--ink);line-height:1.35}
+  .pdg .asis,.pdg .cap{display:none;align-items:center;gap:.4rem;margin-top:.26rem;font-size:.7rem;padding:.2rem .5rem;border-radius:6px;line-height:1.3;width:fit-content}
+  .pdg.mode-cap .asis,.pdg.mode-cap .cap{display:inline-flex}
+  .pdg .asis{color:var(--faint);border:1px dashed var(--line);background:rgba(0,0,0,.16)}
+  .pdg .cap{color:var(--dim);border:1px solid var(--line);background:rgba(0,0,0,.22)}
+  .pdg .cap .dot{width:7px;height:7px;border-radius:50%;flex:none}
+  .pdg .c-green .dot{background:var(--ok)}.pdg .c-green{border-color:rgba(139,184,94,.35)}
+  .pdg .c-yellow .dot{background:var(--build)}.pdg .c-yellow{border-color:rgba(224,169,60,.35)}
+  .pdg .c-red .dot{background:var(--bad)}.pdg .c-red{border-color:rgba(226,84,59,.5);background:rgba(214,69,47,.1);color:var(--copper-soft)}
+  .pdg .c-grey .dot{background:var(--manual)}
+  @media (max-width:1024px){ .pdg .flow{flex-wrap:wrap;gap:.8rem}.pdg .arrow{display:none}.pdg .step{flex:1 1 46%}.pdg .step:hover .subs{max-height:0}.pdg .step.open .subs{max-height:1100px} }
+  @media (max-width:600px){ .pdg .step{flex:1 1 100%} }
 
   .eyebrow{font-weight:600;letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;color:var(--copper)}
   h1{font-family:var(--display);font-weight:400;line-height:1.05;color:var(--ink)}
@@ -284,7 +346,104 @@
       <span class="hint">กระบวนการ + ความสามารถ POSPOS · แตะการ์ดเพื่อขยายกิจกรรม</span>
       <button class="eb-btn eb-next">ถัดไป ›</button>
     </div>
-    <iframe class="diagram-frame" src="Hereao-process-tech-diagram.html" title="กระบวนการ + As-is + ความสามารถ POSPOS"></iframe>
+    <div class="pdg mode-process" id="pdg">
+      <svg style="display:none" aria-hidden="true">
+        <symbol id="ic-customer" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 19c0-3.7 3-5.6 6.5-5.6s6.5 1.9 6.5 5.6"/></symbol>
+        <symbol id="ic-waiter" viewBox="0 0 24 24"><path d="M4 15.5h16"/><path d="M6 15.5a6 6 0 0 1 12 0"/><path d="M12 6.2v3"/><circle cx="12" cy="5" r="1.1"/></symbol>
+        <symbol id="ic-kitchen" viewBox="0 0 24 24"><path d="M7 13.4c-1.7 0-3-1.3-3-3 0-1.6 1.3-2.9 3-2.9.2-2 2.2-3.5 5-3.5s4.8 1.5 5 3.5c1.7 0 3 1.3 3 2.9 0 1.7-1.3 3-3 3"/><path d="M7 13.4V18.5h10V13.4"/></symbol>
+        <symbol id="ic-bar" viewBox="0 0 24 24"><path d="M5 5h14l-7 7z"/><path d="M12 12v7"/><path d="M8.5 19.2h7"/></symbol>
+        <symbol id="ic-manager" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16.5" rx="2"/><path d="M9 14v3.2M12 11v6.2M15 13v4.2"/></symbol>
+        <symbol id="ic-system" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M9 20h6M12 16v4"/></symbol>
+        <symbol id="ic-welcome" viewBox="0 0 24 24"><path d="M6.5 21V4.6a1 1 0 0 1 1.2-1l6 1.3a1 1 0 0 1 .8 1V21"/><path d="M4.5 21h13"/><circle cx="11.6" cy="12.4" r=".9"/></symbol>
+        <symbol id="ic-order" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5"/></symbol>
+        <symbol id="ic-pay" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.2v2.2M19.8 18h.2M14 18.5v1.8h2.4"/></symbol>
+        <symbol id="ic-prepare" viewBox="0 0 24 24"><path d="M4 11.5h16v2.6a4.2 4.2 0 0 1-4.2 4.2H8.2A4.2 4.2 0 0 1 4 14.1z"/><path d="M3 11.5h18"/><path d="M9 7.5c0-1.1 1-1.1 1-2.2M13 7.5c0-1.1 1-1.1 1-2.2"/></symbol>
+        <symbol id="ic-close" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M8.4 12.4l2.5 2.5 4.6-5.1"/></symbol>
+      </svg>
+      <div class="controls">
+        <span class="ctl-label">มุมมอง</span>
+        <div class="seg" id="modeSeg">
+          <button data-mode="process" class="on">กระบวนการ</button>
+          <button data-mode="cap">ปัจจุบัน + ความสามารถ</button>
+        </div>
+        <button id="toggleAll">▼ เปิดกิจกรรมทั้งหมด</button>
+      </div>
+      <div class="legends">
+        <div class="legend">
+          <span class="leg"><span class="role r-customer"><svg><use href="#ic-customer"/></svg></span>ลูกค้า</span>
+          <span class="leg"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span>บริกร</span>
+          <span class="leg"><span class="role r-kitchen"><svg><use href="#ic-kitchen"/></svg></span>ครัว</span>
+          <span class="leg"><span class="role r-bar"><svg><use href="#ic-bar"/></svg></span>บาร์น้ำ</span>
+          <span class="leg"><span class="role r-manager"><svg><use href="#ic-manager"/></svg></span>ผู้จัดการ</span>
+          <span class="leg"><span class="role r-system"><svg><use href="#ic-system"/></svg></span>ระบบ</span>
+        </div>
+        <div class="status-legend">
+          <span class="leg"><span class="sdot" style="background:var(--ok)"></span>POSPOS ทำได้ในตัว</span>
+          <span class="leg"><span class="sdot" style="background:var(--build)"></span>ต้องทำ Order real-time</span>
+          <span class="leg"><span class="sdot" style="background:var(--bad)"></span>POSPOS ทำไม่ได้ → ต้องพัฒนาเสริม</span>
+          <span class="leg"><span class="sdot" style="background:var(--manual)"></span>คนทำ</span>
+          <span class="leg" style="color:var(--faint)">ตอนนี้ · = วิธีที่ทำอยู่ปัจจุบัน (As-is)</span>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="step">
+          <div class="step-head"><span class="step-no">1</span><div class="emblem"><svg><use href="#ic-welcome"/></svg></div><div class="step-title">ต้อนรับ &amp; รับโต๊ะ</div><div class="roles-row"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></div><div class="chev"><span class="ar">▾</span><span class="lbl"></span></div></div>
+          <div class="subs"><div class="subs-inner">
+            <div class="act"><span class="badges"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></span><div class="txt"><span class="line">ทักทาย ถามจำนวนคน</span><span class="cap c-grey"><span class="dot"></span>ไม่ใช้ระบบ · คนทำ</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></span><div class="txt"><span class="line">พาไปนั่งโต๊ะ (รวมโซนดาดฟ้า)</span><span class="cap c-grey"><span class="dot"></span>ไม่ใช้ระบบ · คนทำ</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></span><div class="txt"><span class="line">เปิดโต๊ะ / ผูกเลขโต๊ะ</span><span class="cap c-green"><span class="dot"></span>POSPOS · ระบบจัดการโต๊ะ</span></div></div>
+          </div></div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="step">
+          <div class="step-head"><span class="step-no">2</span><div class="emblem"><svg><use href="#ic-order"/></svg></div><div class="step-title">รับออเดอร์</div><div class="roles-row"><span class="role r-customer"><svg><use href="#ic-customer"/></svg></span><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></div><div class="chev"><span class="ar">▾</span><span class="lbl"></span></div></div>
+          <div class="subs"><div class="subs-inner">
+            <div class="act"><span class="badges"><span class="role r-customer"><svg><use href="#ic-customer"/></svg></span></span><div class="txt"><span class="line">ดูเมนู</span><span class="asis">ตอนนี้ · เมนูกระดาษ</span><span class="cap c-green"><span class="dot"></span>POSPOS · เมนู</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-customer"><svg><use href="#ic-customer"/></svg></span><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></span><div class="txt"><span class="line">เลือกสั่งอาหาร / เครื่องดื่ม</span><span class="cap c-green"><span class="dot"></span>POSPOS · สั่งอาหาร</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></span><div class="txt"><span class="line">สรุปรายการ + ยอดรวม</span><span class="asis">ตอนนี้ · จดใส่กระดาษ</span><span class="cap c-green"><span class="dot"></span>POSPOS · สรุปยอด</span></div></div>
+          </div></div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="step">
+          <div class="step-head"><span class="step-no">3</span><div class="emblem"><svg><use href="#ic-pay"/></svg></div><div class="step-title">ชำระเงิน</div><div class="roles-row"><span class="role r-customer"><svg><use href="#ic-customer"/></svg></span><span class="role r-system"><svg><use href="#ic-system"/></svg></span></div><div class="chev"><span class="ar">▾</span><span class="lbl"></span></div></div>
+          <div class="subs"><div class="subs-inner">
+            <div class="act"><span class="badges"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></span><div class="txt"><span class="line">แสดงยอดที่ต้องจ่าย</span><span class="asis">ตอนนี้ · สรุปในกระดาษ</span><span class="cap c-yellow"><span class="dot"></span>POSPOS · ต้องทำ Order real-time</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-customer"><svg><use href="#ic-customer"/></svg></span></span><div class="txt"><span class="line">จ่ายเงิน</span><span class="asis">ตอนนี้ · QR พร้อมเพย์ / เงินสด</span><span class="cap c-yellow"><span class="dot"></span>POSPOS · ต้องทำ Order real-time</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-system"><svg><use href="#ic-system"/></svg></span></span><div class="txt"><span class="line">ยืนยันการชำระ</span><span class="asis">ตอนนี้ · เทียบแจ้งเตือนแบงก์ (SMS) ❓</span><span class="cap c-yellow"><span class="dot"></span>POSPOS · ต้องทำ Order real-time</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-system"><svg><use href="#ic-system"/></svg></span></span><div class="txt"><span class="line">ตัดสต็อก</span><span class="cap c-green"><span class="dot"></span>POSPOS · ตัดสต็อกอัตโนมัติ</span></div></div>
+          </div></div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="step">
+          <div class="step-head"><span class="step-no">4</span><div class="emblem"><svg><use href="#ic-prepare"/></svg></div><div class="step-title">เตรียมอาหาร &amp; เครื่องดื่ม</div><div class="roles-row"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span><span class="role r-kitchen"><svg><use href="#ic-kitchen"/></svg></span><span class="role r-bar"><svg><use href="#ic-bar"/></svg></span></div><div class="chev"><span class="ar">▾</span><span class="lbl"></span></div></div>
+          <div class="subs"><div class="subs-inner">
+            <div class="act"><span class="badges"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></span><div class="txt"><span class="line">ส่งออเดอร์เข้า บาร์-ครัว</span><span class="asis">ตอนนี้ · ถ่ายรูปออเดอร์ ส่งเข้า LINE</span><span class="cap c-yellow"><span class="dot"></span>POSPOS · ต้องทำ Order real-time</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-kitchen"><svg><use href="#ic-kitchen"/></svg></span></span><div class="txt"><span class="line">ครัวรับออเดอร์อาหาร</span><span class="asis">ตอนนี้ · รอ client ระบุ</span><span class="cap c-yellow"><span class="dot"></span>POSPOS · ต้องทำ Order real-time</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-bar"><svg><use href="#ic-bar"/></svg></span></span><div class="txt"><span class="line">บาร์รับออเดอร์เครื่องดื่ม</span><span class="asis">ตอนนี้ · รอ client ระบุ</span><span class="cap c-yellow"><span class="dot"></span>POSPOS · ต้องทำ Order real-time</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-kitchen"><svg><use href="#ic-kitchen"/></svg></span><span class="role r-bar"><svg><use href="#ic-bar"/></svg></span></span><div class="txt"><span class="line">ลงมือทำ (สถานะ "กำลังทำ")</span><span class="asis">ตอนนี้ · รอ client ระบุ</span><span class="cap c-red"><span class="dot"></span>POSPOS ทำไม่ได้ → ต้องพัฒนาเสริม</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-kitchen"><svg><use href="#ic-kitchen"/></svg></span><span class="role r-bar"><svg><use href="#ic-bar"/></svg></span></span><div class="txt"><span class="line">เสร็จ → กด "พร้อมเสิร์ฟ"</span><span class="asis">ตอนนี้ · แจ้งผ่าน LINE</span><span class="cap c-red"><span class="dot"></span>POSPOS ทำไม่ได้ → ต้องพัฒนาเสริม</span></div></div>
+          </div></div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="step">
+          <div class="step-head"><span class="step-no">5</span><div class="emblem"><svg><use href="#ic-waiter"/></svg></div><div class="step-title">เสิร์ฟ</div><div class="roles-row"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></div><div class="chev"><span class="ar">▾</span><span class="lbl"></span></div></div>
+          <div class="subs"><div class="subs-inner">
+            <div class="act"><span class="badges"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></span><div class="txt"><span class="line">รู้ว่าอาหาร "พร้อมเสิร์ฟ"</span><span class="asis">ตอนนี้ · รับข้อความผ่าน LINE</span><span class="cap c-red"><span class="dot"></span>POSPOS ทำไม่ได้ → ต้องพัฒนาเสริม</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></span><div class="txt"><span class="line">ไปรับอาหารที่ครัว (ชั้นล่าง) / บาร์</span><span class="cap c-grey"><span class="dot"></span>ไม่ใช้ระบบ · คนทำ</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></span><div class="txt"><span class="line">ยกไปเสิร์ฟที่โต๊ะ</span><span class="cap c-grey"><span class="dot"></span>ไม่ใช้ระบบ · คนทำ</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></span><div class="txt"><span class="line">กด "เสิร์ฟแล้ว"</span><span class="asis">ตอนนี้ · รอ client ระบุ</span><span class="cap c-red"><span class="dot"></span>POSPOS ทำไม่ได้ → ต้องพัฒนาเสริม</span></div></div>
+          </div></div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="step">
+          <div class="step-head"><span class="step-no">6</span><div class="emblem"><svg><use href="#ic-close"/></svg></div><div class="step-title">เคลียร์โต๊ะ &amp; ปิดการขาย</div><div class="roles-row"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span><span class="role r-manager"><svg><use href="#ic-manager"/></svg></span></div><div class="chev"><span class="ar">▾</span><span class="lbl"></span></div></div>
+          <div class="subs"><div class="subs-inner">
+            <div class="act"><span class="badges"><span class="role r-waiter"><svg><use href="#ic-waiter"/></svg></span></span><div class="txt"><span class="line">เช็ดโต๊ะ + สถานะ "โต๊ะว่าง"</span><span class="cap c-green"><span class="dot"></span>POSPOS · ปรับสถานะโต๊ะ</span></div></div>
+            <div class="act"><span class="badges"><span class="role r-manager"><svg><use href="#ic-manager"/></svg></span></span><div class="txt"><span class="line">สรุปยอด / รายงาน วัน–เดือน–ปี</span><span class="cap c-green"><span class="dot"></span>POSPOS · ปิดกะ + รายงาน (เว็บ)</span></div></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 5 AS-IS -->
@@ -502,17 +661,26 @@
   let tsx=0,tsy=0,swiped=false;
   deck.addEventListener('touchstart',e=>{const t=e.changedTouches[0];tsx=t.clientX;tsy=t.clientY;swiped=false;},{passive:true});
   deck.addEventListener('touchend',e=>{
+    if(e.target.closest('.pdg'))return;
     const t=e.changedTouches[0],dx=t.clientX-tsx,dy=t.clientY-tsy;
     if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;dx<0?next():prev();}
   },{passive:true});
   deck.addEventListener('click',e=>{
-    if(e.target.closest('.nav'))return;
+    if(e.target.closest('.nav,.embed-bar,.pdg'))return;
     if(swiped){swiped=false;return;}
     const x=e.clientX,w=window.innerWidth;
     if(x<w*0.2)prev(); else if(x>w*0.8)next();
   });
   document.querySelectorAll('.eb-prev').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();prev();}));
   document.querySelectorAll('.eb-next').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();next();}));
+  (function(){
+    const pdg=document.getElementById('pdg'); if(!pdg)return;
+    const ps=[...pdg.querySelectorAll('.step')], pb=pdg.querySelector('#toggleAll'); let pa=false;
+    const lbl=()=>pb.innerHTML=pa?'▲ ซ่อนกิจกรรมทั้งหมด':'▼ เปิดกิจกรรมทั้งหมด';
+    pdg.querySelector('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pdg.classList.toggle('mode-cap',b.dataset.mode==='cap');pdg.classList.toggle('mode-process',b.dataset.mode==='process');[...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));});
+    ps.forEach(s=>s.querySelector('.step-head').addEventListener('click',()=>{s.classList.toggle('open');pa=ps.every(x=>x.classList.contains('open'));lbl();}));
+    pb.addEventListener('click',()=>{pa=!pa;ps.forEach(s=>s.classList.toggle('open',pa));lbl();});
+  })();
   show(0);
 </script>
 </body>
