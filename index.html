@@ -30,6 +30,22 @@
     padding:6vh 6.5vw 10vh;opacity:0;visibility:hidden;transform:translateY(14px) scale(.995);
     transition:opacity .5s ease,transform .5s ease,visibility .5s;overflow:hidden}
   .slide.active{opacity:1;visibility:visible;transform:none}
+  .slide-embed{padding:0;overflow:hidden}
+  .diagram-frame{flex:1;width:100%;height:100%;border:none;background:transparent;display:block}
+  .embed-bar{display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;background:rgba(28,24,19,.92);border-bottom:1px solid var(--line);flex:none}
+  .embed-bar .hint{flex:1;text-align:center;font-size:.78rem;color:var(--dim)}
+  .eb-btn{flex:none;background:linear-gradient(180deg,#2a2118,#1c1712);border:1px solid var(--copper);color:var(--copper-soft);font-family:var(--body);font-weight:600;font-size:.82rem;padding:.4rem .95rem;border-radius:8px;cursor:pointer;white-space:nowrap}
+  .eb-btn:hover{background:var(--copper);color:#1a1a1a}
+  .logos{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4vh}
+  .logo-chip{display:inline-flex;align-items:center;gap:.45rem;background:#F3EEE4;color:#1f1b16;border-radius:8px;padding:.42rem .75rem;font-weight:700;font-size:.82rem;border:1px solid rgba(0,0,0,.1);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .logo-chip .ld{width:9px;height:9px;border-radius:50%;flex:none}
+  .logo-note{font-size:.7rem;color:var(--faint);margin-top:.5rem;font-style:italic}
+  .prod-logo{margin-bottom:.55rem;font-size:.98rem}
+  .custom-emblem{margin-top:2.2vh;display:flex;justify-content:center}
+  .custom-emblem svg{width:min(15vw,150px);height:auto;color:var(--copper)}
+  .contact-card{margin:1.4rem auto 0;max-width:560px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-top:3px solid var(--red);border-radius:14px;padding:1.2rem 1.5rem}
+  .cc-name{font-family:var(--display);font-size:1.35rem;color:var(--copper-soft);margin-bottom:.6rem}
+  .cc-rows{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:center;color:var(--dim);font-size:.95rem}
 
   .eyebrow{font-weight:600;letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;color:var(--copper)}
   h1{font-family:var(--display);font-weight:400;line-height:1.05;color:var(--ink)}
@@ -181,11 +197,28 @@
   .pbar{position:fixed;top:0;left:0;height:3px;background:var(--red);z-index:40;transition:width .4s ease}
 
   @media (prefers-reduced-motion:reduce){.vinyl{animation:none}.slide{transition:opacity .2s}}
+  /* === แท็บเล็ตแนวตั้ง (iPad portrait ฯลฯ): สไลด์เลื่อนได้ กันเนื้อหาโดนตัด === */
   @media (max-width:960px){
+    .slide{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4.5vh 5.5vw 14vh}
+    .slide-embed{padding:0;overflow:hidden}
+    .cover{justify-content:center}
     .cover-grid{grid-template-columns:1fr}.vinyl-wrap{display:none}
     .cards,.grid4,.flow,.steps{grid-template-columns:repeat(2,1fr)}
     .grid3,.prods,.buckets{grid-template-columns:1fr}
     .detail,.hw{grid-template-columns:1fr}.tbl{font-size:.78rem}
+    .card{min-height:auto}
+  }
+  /* === มือถือแนวตั้ง: คอลัมน์เดียว ฟอนต์/สเปซกระชับ === */
+  @media (max-width:600px){
+    .slide{padding:3.5vh 4.5vw 14vh}
+    .cards,.grid4,.flow,.steps,.grid2,.grid3,.prods,.buckets{grid-template-columns:1fr}
+    .quad{grid-template-columns:1fr}
+    h1{font-size:2rem}h2{font-size:1.45rem}
+    .lead{font-size:.9rem}
+    .tbl{font-size:.6rem}.tbl th,.tbl td{padding:.4rem .3rem}
+    .badge-row{gap:.4rem}.badge{font-size:.72rem;padding:.35rem .7rem}
+    .rec-bar{font-size:.82rem}
+    .foot{left:4vw;right:4vw;font-size:.72rem}
   }
 </style>
 </head>
@@ -240,24 +273,18 @@
       <div class="panel tc"><div class="ghead"><span class="gico">👨‍🍳</span><h3>ครัว / บาร์</h3></div><ul>
         <li>จอครัว (KDS)</li><li>สถานะ: รับ→ทำ→รอเสิร์ฟ→เสิร์ฟ</li><li>แยกครัวร้อน / บาร์น้ำ</li></ul></div>
       <div class="panel tc"><div class="ghead"><span class="gico">📊</span><h3>หลังร้าน</h3></div><ul>
-        <li>ตัดสต็อก / สูตรอาหาร</li><li>เชื่อมต่อผ่าน API</li><li>รายงาน วัน / เดือน / ปี</li></ul></div>
+        <li>ตัดสต็อก / สูตรอาหาร</li><li>เชื่อมต่อผ่านระบบรับ-ส่งข้อมูล (API)</li><li>รายงาน วัน / เดือน / ปี</li></ul></div>
     </div>
   </section>
 
   <!-- 4 FLOW -->
-  <section class="slide">
-    <div class="shead"><span class="num">03</span><h2>หัวใจของร้าน: <span class="accent">จ่ายก่อน → เข้าครัว → เสิร์ฟ</span></h2></div>
-    <p class="lead">ลูกค้าจ่ายให้เรียบร้อยก่อน ออเดอร์ถึงวิ่งเข้าครัว — ตัดปัญหาออเดอร์ผีและสั่งแล้วไม่จ่ายตั้งแต่ต้นทาง</p>
-    <div class="flow">
-      <div class="step"><span class="sn">1</span><div class="st">สแกน QR ที่โต๊ะ</div><div class="sd">ลูกค้าเปิดเมนูจากมือถือตัวเอง</div></div>
-      <div class="step"><span class="sn">2</span><div class="st">เลือกเมนู (E-menu)</div><div class="sd">เห็นรูป–ราคา กดสั่งได้เลย</div></div>
-      <div class="step hot"><span class="sn">3</span><div class="st">จ่ายผ่าน PromptPay</div><div class="sd">QR ยอดตรงบิลอัตโนมัติ</div></div>
-      <div class="step hot"><span class="sn">4</span><div class="st">ตรวจสลิปอัตโนมัติ</div><div class="sd">ระบบยืนยันก่อนปล่อยออเดอร์</div></div>
-      <div class="step"><span class="sn">5</span><div class="st">เข้าครัว / บาร์</div><div class="sd">เด้งจอ KDS แยกแผนก</div></div>
-      <div class="step"><span class="sn">6</span><div class="st">ครัวอัพเดทสถานะ</div><div class="sd">กำลังทำ → รอเสิร์ฟ</div></div>
-      <div class="step hot"><span class="sn">7</span><div class="st">ลิฟต์ส่งขึ้นดาดฟ้า</div><div class="sd">จอจุดรับอาหารบนดาดฟ้าแจ้งเตือน</div></div>
-      <div class="step"><span class="sn">8</span><div class="st">พนักงานเสิร์ฟ</div><div class="sd">กดเสร็จ → ปิดออเดอร์</div></div>
+  <section class="slide slide-embed">
+    <div class="embed-bar">
+      <button class="eb-btn eb-prev">‹ ก่อนหน้า</button>
+      <span class="hint">กระบวนการ + ความสามารถ POSPOS · แตะการ์ดเพื่อขยายกิจกรรม</span>
+      <button class="eb-btn eb-next">ถัดไป ›</button>
     </div>
+    <iframe class="diagram-frame" src="Hereao-process-tech-diagram.html" title="กระบวนการ + As-is + ความสามารถ POSPOS"></iframe>
   </section>
 
   <!-- 5 AS-IS -->
@@ -269,24 +296,24 @@
         <li>ใช้งานอยู่แล้ว พนักงานคุ้นมือ ไม่ต้องเริ่มศูนย์</li>
         <li>ฟีเจอร์ร้านอาหาร–ค้าปลีกครบ จัดการหลังร้านละเอียด (web-based)</li>
         <li>Export ข้อมูลไปทำรายงานต่อได้ง่าย</li>
-        <li><b class="cop">มี Developer API + Webhook</b> — เชื่อมบัญชี/เดลิเวอรี่/CRM/Make.com ได้</li></ul></div>
+        <li><b class="cop">มีระบบรับ-ส่งข้อมูล (API)</b> — แต่ดึงรายงานการขายออกได้อย่างเดียว ใส่ข้อมูลกลับเข้าไม่ได้</li></ul></div>
       <div class="panel tr"><div class="ghead"><span class="gico">+</span><h3>ส่วนที่ต้องเติม</h3></div><ul>
         <li class="no">E-menu QR ให้ลูกค้าสั่งเองที่โต๊ะ</li>
         <li class="no">บังคับจ่ายก่อน + ตรวจสลิปอัตโนมัติ</li>
         <li class="no">แจ้งเตือนจุดรับอาหารบนดาดฟ้า</li>
         <li class="no">แดชบอร์ดยอดขายเรียลไทม์ดูจากมือถือ</li></ul></div>
     </div>
-    <div class="rec-bar">เพราะ POSPOS มี API เปิด → "อยู่กับเดิมแล้วต่อยอด" จึงเป็น<b> ตัวเลือกจริง</b> ไม่ใช่แค่ทางเลือกสำรอง</div>
+    <div class="rec-bar">เพราะร้านมี POSPOS อยู่แล้ว + ดึงข้อมูลออกมาทำแดชบอร์ดได้ → "อยู่กับเดิมแล้วต่อยอด" จึงเป็น<b> ตัวเลือกจริง</b> ไม่ใช่แค่ทางเลือกสำรอง</div>
   </section>
 
   <!-- 6 OPTIONS OVERVIEW -->
   <section class="slide">
     <div class="shead"><span class="num">05</span><h2>4 ทางเลือกในการพัฒนาระบบ</h2></div>
     <div class="cards">
-      <div class="card"><div class="cnum">1</div><h3>อยู่กับของเดิม<br>+ ต่อยอด</h3><p class="who">เก็บ POSPOS เติมเฉพาะที่ขาด (E-menu, จ่ายก่อน, ตรวจสลิป) ผ่าน API</p><span class="tag">เริ่มเร็ว · ทุนต่ำ</span><div class="meter">ทุน/เวลา <span class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></span></div></div>
+      <div class="card"><div class="cnum">1</div><h3>อยู่กับของเดิม<br>+ ต่อยอด</h3><p class="who">เก็บ POSPOS เติมเฉพาะที่ขาด (E-menu, จ่ายก่อน, ตรวจสลิป) ผ่าน Google App Script, Supabase, ระบบรับ-ส่งข้อมูล (API)</p><span class="tag">เริ่มเร็ว · ทุนต่ำ</span><div class="meter">ทุน/เวลา <span class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></span></div></div>
       <div class="card rec" style="position:relative;overflow:hidden"><div class="ribbon">แนะนำ</div><div class="cnum">2</div><h3>เปลี่ยนไป POS<br>สำเร็จรูป</h3><p class="who">ย้ายไป Wongnai / GPOS / Loyverse ที่ทำร้านอาหารมาตรง เราช่วยตั้งค่า–ย้ายข้อมูล–สอนใช้</p><span class="tag">พร้อมใช้ · ฟีเจอร์ครบ</span><div class="meter">ทุน/เวลา <span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></div></div>
       <div class="card"><div class="cnum">3</div><h3>พัฒนา<br>เฉพาะร้าน</h3><p class="who">ออกแบบ–สร้างตามร้าน 100% เป็นเจ้าของระบบเอง พร้อมประกัน 1 ปี</p><span class="tag">ตรงใจสุด · เป็นเจ้าของ</span><div class="meter">ทุน/เวลา <span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></div></div>
-      <div class="card"><div class="cnum">4</div><h3>ระบบ<br>Open-source</h3><p class="who">Odoo / ERP ครบวงจร ไม่มีค่าลิขสิทธิ์ เราติดตั้ง–ปรับแต่ง–ทำ Add-on</p><span class="tag">ครบวงจร · โตได้</span><div class="meter">ทุน/เวลา <span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></div></div>
+      <div class="card"><div class="cnum">4</div><h3>ระบบ<br>Open-source</h3><p class="who">OdooERP / NextERP ครบวงจร ไม่มีค่าลิขสิทธิ์ เราติดตั้ง–ปรับแต่ง–ทำ Add-on</p><span class="tag">ครบวงจร · โตได้</span><div class="meter">ทุน/เวลา <span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></div></div>
     </div>
   </section>
 
@@ -295,8 +322,16 @@
     <div class="shead"><span class="num">ทางเลือก 1</span><h2>อยู่กับของเดิม + ต่อยอด <span class="cop">POSPOS</span></h2></div>
     <div class="detail">
       <div>
-        <p class="concept">เก็บ POSPOS ที่ใช้อยู่ แล้วสร้างเฉพาะส่วนที่ขาดมาเชื่อมผ่าน <b class="cop">API / Webhook</b> ร่วมกับ Google AppScript + Supabase และระบบตรวจสลิป (slipOK / EasySlip)</p>
+        <p class="concept">เก็บ POSPOS ที่ใช้อยู่ แล้วสร้างเฉพาะส่วนที่ขาดมาเชื่อมผ่าน <b class="cop">ระบบรับ-ส่งข้อมูล (API)</b> ร่วมกับ Google App Script + Supabase และระบบตรวจสลิป (slipOK / EasySlip)</p>
         <div class="who-box">เหมาะถ้า: ของเดิมยังตอบโจทย์ อยากเริ่มเร็ว ลงทุนน้อย และอยากเป็นเจ้าของส่วนที่ต่อยอด</div>
+        <div class="logos">
+          <span class="logo-chip"><span class="ld" style="background:#2D8CFF"></span>POSPOS</span>
+          <span class="logo-chip"><span class="ld" style="background:#4285F4"></span>Google App Script</span>
+          <span class="logo-chip"><span class="ld" style="background:#3ECF8E"></span>Supabase</span>
+          <span class="logo-chip"><span class="ld" style="background:#1FA463"></span>slipOK</span>
+          <span class="logo-chip"><span class="ld" style="background:#0AA1DD"></span>EasySlip</span>
+        </div>
+        <div class="logo-note">* ป้ายชื่อแทนโลโก้ — วางไฟล์โลโก้จริงในโฟลเดอร์แล้วผมสลับเป็นรูปให้ได้</div>
       </div>
       <div class="quad">
         <div class="qbox"><div class="qh">ข้อดี</div><ul><li>ลงทุนต่ำที่สุด เริ่มได้เร็ว</li><li>ไม่ต้องย้ายข้อมูล/เทรนใหม่</li><li>เป็นเจ้าของส่วนต่อยอด</li></ul></div>
@@ -312,9 +347,9 @@
     <div class="shead"><span class="num">ทางเลือก 2</span><h2>เปลี่ยนไปใช้ POS สำเร็จรูป <span class="accent">(แนะนำ)</span></h2></div>
     <p class="lead">ย้ายไประบบที่ออกแบบมาเพื่อร้านอาหารโดยตรง เราช่วยเลือก–ตั้งค่า–ย้ายข้อมูล–สอนใช้ ให้พร้อมเปิดร้าน</p>
     <div class="prods">
-      <div class="prod"><div class="pn">Wongnai</div><div class="pt">เนียน / พร้อมใช้สุด</div><ul><li>Order &amp; Pay — สั่ง+จ่ายก่อนในตัว</li><li>จัดการโต๊ะ + KDS เต็มรูปแบบ</li><li>เชื่อม LINE MAN เดลิเวอรี่</li><li>ข้อจำกัด: ระบบปิด ดึงข้อมูลออกยาก</li></ul><div class="pp">เครื่อง ~8,900–11,900 + 650/ด. + Mobile Order 300/ด.</div></div>
-      <div class="prod"><div class="pn">GPOS</div><div class="pt">คุ้มงบ</div><ul><li>ซอฟต์แวร์ฟรี ไม่มีรายเดือนบังคับ</li><li>มี E-menu + บังคับจ่ายก่อนได้</li><li>เมนูไทย เรียนรู้เร็ว</li><li>ข้อจำกัด: ระบบปิด, เตือนเสิร์ฟต้องดูจอ</li></ul><div class="pp">ซอฟต์แวร์ฟรี + ค่าเครื่อง/บริการ (สอบถามตรง)</div></div>
-      <div class="prod"><div class="pn">Loyverse</div><div class="pt">ต่อยอดได้ / เจ้าของข้อมูล</div><ul><li>core ฟรี, KDS แอปฟรีเด่น</li><li><b class="cop">API เปิด</b> — ทำแดชบอร์ด/สะสมแต้มเองได้</li><li>ไม่มี E-menu ในตัว (สร้างเอง)</li><li>⚠ KDS ไม่มี API — ต้องทดสอบ (POC) ก่อน</li></ul><div class="pp">core ฟรี + add-on ($5/คน, $25 สต็อก)</div></div>
+      <div class="prod"><div class="logo-chip prod-logo"><span class="ld" style="background:#FFC400"></span>Wongnai</div><div class="pt">เนียน / พร้อมใช้สุด</div><ul><li>Order &amp; Pay — สั่ง+จ่ายก่อนในตัว</li><li>จัดการโต๊ะ + KDS เต็มรูปแบบ</li><li>เชื่อม LINE MAN เดลิเวอรี่</li><li>ข้อจำกัด: ระบบปิด ดึงข้อมูลออกยาก</li></ul><div class="pp">เครื่อง ~8,900–11,900 + 650/ด. + Mobile Order 300/ด.</div></div>
+      <div class="prod"><div class="logo-chip prod-logo"><span class="ld" style="background:#16A34A"></span>GPOS</div><div class="pt">คุ้มงบ</div><ul><li>ซอฟต์แวร์ฟรี ไม่มีรายเดือนบังคับ</li><li>มี E-menu + บังคับจ่ายก่อนได้</li><li>เมนูไทย เรียนรู้เร็ว</li><li>ข้อจำกัด: ระบบปิด, เตือนเสิร์ฟต้องดูจอ</li></ul><div class="pp">ซอฟต์แวร์ฟรี + ค่าเครื่อง/บริการ (สอบถามตรง)</div></div>
+      <div class="prod"><div class="logo-chip prod-logo"><span class="ld" style="background:#2E8BF0"></span>Loyverse</div><div class="pt">ต่อยอดได้ / เจ้าของข้อมูล</div><ul><li>core ฟรี, KDS แอปฟรีเด่น</li><li><b class="cop">ระบบรับ-ส่งข้อมูล (API) เปิด</b> — ทำแดชบอร์ด/สะสมแต้มเองได้</li><li>ไม่มี E-menu ในตัว (สร้างเอง)</li><li>⚠ KDS ไม่มีระบบรับ-ส่งข้อมูล (API) — ต้องทดสอบ (POC) ก่อน</li></ul><div class="pp">core ฟรี + add-on ($5/คน, $25 สต็อก)</div></div>
     </div>
   </section>
 
@@ -325,6 +360,8 @@
       <div>
         <p class="concept">ออกแบบและสร้างระบบให้ตรงกับร้าน 100% ตามกระบวนการมาตรฐาน: <b class="cop">เก็บ Requirement → Gap Analysis → เลือก Tech Stack → พัฒนา → ประกัน &amp; ดูแล 1 ปี</b></p>
         <div class="who-box">เหมาะถ้า: ต้องการเวิร์กโฟลว์เฉพาะตัว อยากเป็นเจ้าของระบบเต็มตัว และลงทุนระยะยาวได้</div>
+        <div class="custom-emblem"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M46 22c-14 0-9 28-23 33 14 5 9 33 23 33"/><path d="M74 22c14 0 9 28 23 33-14 5-9 33-23 33"/><path d="M60 42l4 9.5 10 .9-7.6 6.7 2.3 9.9L60 74l-8.7 4.9 2.3-9.9-7.6-6.7 10-.9z" fill="currentColor" stroke="none"/></svg></div>
+        <div class="logo-note" style="text-align:center">อิสระในการออกแบบ–สร้างแอปได้ทุกอย่าง</div>
       </div>
       <div class="quad">
         <div class="qbox"><div class="qh">ข้อดี</div><ul><li>ตรงใจทุกจุด ปรับได้อิสระ</li><li>เป็นเจ้าของระบบ + ข้อมูล</li><li>ต่อขยายได้ไม่จำกัด</li></ul></div>
@@ -337,14 +374,14 @@
 
   <!-- 10 OPTION 4 -->
   <section class="slide">
-    <div class="shead"><span class="num">ทางเลือก 4</span><h2>ระบบ Open-source <span class="cop">(Odoo / ERP)</span></h2></div>
+    <div class="shead"><span class="num">ทางเลือก 4</span><h2>ระบบ Open-source <span class="cop">(OdooERP / NextERP)</span></h2></div>
     <div class="detail">
       <div>
-        <p class="concept">ใช้ระบบเปิดอย่าง <b class="cop">Odoo / NextERP</b> ที่ครบวงจร เราช่วย implement–ตั้งค่า–นำเข้าข้อมูล และทำ Add-on เพิ่มตามขอบเขต (ส่วน hardware / infrastructure ลูกค้าจัดซื้อเอง)</p>
+        <p class="concept">ใช้ระบบเปิดอย่าง <b class="cop">OdooERP / NextERP</b> ที่ครบวงจร เราช่วย implement–ตั้งค่า–นำเข้าข้อมูล และทำ Add-on เพิ่มตามขอบเขต (ส่วน hardware / infrastructure ลูกค้าจัดซื้อเอง)</p>
         <div class="who-box">เหมาะถ้า: อยากได้ระบบครบวงจร (POS + สต็อก + บัญชี + CRM) ที่โตได้ และรับความซับซ้อนช่วงตั้งต้นได้</div>
       </div>
       <div class="quad">
-        <div class="qbox"><div class="qh">ข้อดี</div><ul><li>ไม่มีค่าลิขสิทธิ์ซอฟต์แวร์</li><li>ครบวงจรในระบบเดียว</li><li>API เปิด ต่อยอดได้กว้าง</li></ul></div>
+        <div class="qbox"><div class="qh">ข้อดี</div><ul><li>ไม่มีค่าลิขสิทธิ์ซอฟต์แวร์</li><li>ครบวงจรในระบบเดียว</li><li>ระบบรับ-ส่งข้อมูล (API) เปิด ต่อยอดได้กว้าง</li></ul></div>
         <div class="qbox warn"><div class="qh">ข้อจำกัด</div><ul><li>ซับซ้อนช่วงตั้งต้น</li><li>ต้อง host + ดูแลเซิร์ฟเวอร์เอง</li><li>อาจเกินความจำเป็นของร้านเดียว</li></ul></div>
         <div class="qbox"><div class="qh">ค่าใช้จ่าย</div><ul><li>ค่า implement: <span class="fill">___ (ตามขอบเขต)</span></li><li>Hosting / hardware: ลูกค้าจ่ายตรง</li></ul></div>
         <div class="qbox"><div class="qh">ระยะเวลา</div><ul><li><span class="fill">~___ เดือน</span></li><li>ตั้งค่า + นำเข้าข้อมูล + Add-on</li></ul></div>
@@ -365,7 +402,7 @@
         <tr><td>จ่ายเงินก่อนเข้าครัว</td><td class="asis"><span class="pill mid">ต่อยอดได้</span></td><td><span class="pill good">มี (Order&amp;Pay)</span></td><td><span class="pill good">บังคับจ่ายได้</span></td><td><span class="pill weak">ต้องสร้างเอง</span></td></tr>
         <tr><td>จอครัว (KDS) + สถานะ</td><td class="asis"><span class="pill good">มี</span></td><td><span class="pill good">เต็ม</span></td><td><span class="pill good">มี</span></td><td><span class="pill mid">มี (ป้อนผ่าน POS)</span></td></tr>
         <tr><td>ตัดสต็อก / สูตรอาหาร</td><td class="asis"><span class="pill good">ครบ</span></td><td><span class="pill good">ละเอียด</span></td><td><span class="pill good">มี</span></td><td><span class="pill mid">พื้นฐาน*</span></td></tr>
-        <tr><td>ดึงข้อมูลไปต่อยอด (API)</td><td class="asis"><span class="pill good">เปิด ✓</span></td><td><span class="pill weak">ปิด</span></td><td><span class="pill weak">ปิด</span></td><td><span class="pill good">เปิด ✓</span></td></tr>
+        <tr><td>ดึงข้อมูลไปต่อยอด (ระบบรับ-ส่งข้อมูล)</td><td class="asis"><span class="pill mid">ดึงออกอย่างเดียว</span></td><td><span class="pill weak">ปิด</span></td><td><span class="pill weak">ปิด</span></td><td><span class="pill good">เปิด ✓</span></td></tr>
         <tr><td>ค่าใช้จ่ายโดยย่อ</td><td class="asis price">ของเดิม</td><td class="price">~8,900–11,900<br>+650/ด.+300/ด.</td><td class="price">ซอฟต์แวร์ฟรี<br>+ค่าเครื่อง</td><td class="price">core ฟรี<br>+add-on</td></tr>
       </tbody>
     </table>
@@ -374,7 +411,8 @@
 
   <!-- 12 HARDWARE -->
   <section class="slide">
-    <div class="shead"><span class="num">07</span><h2>ฮาร์ดแวร์แนะนำ: <span class="cop">iMin D4</span></h2></div>
+    <div class="shead"><span class="num">07</span><h2>เครื่องที่ใช้อยู่ปัจจุบัน: <span class="cop">iMin D4</span></h2></div>
+    <p class="lead">เครื่องที่ร้านใช้อยู่ตอนนี้ — ใช้ต่อได้เลย ไม่ต้องซื้อใหม่</p>
     <div class="hw">
       <div class="term"><div class="screen"></div><div class="stand"></div><div class="base"></div><div class="printer"></div></div>
       <ul class="specs">
@@ -391,7 +429,7 @@
     <div class="shead"><span class="num">08</span><h2>ค่าใช้จ่าย แบ่งชัดเป็น <span class="accent">3 กระเป๋า</span></h2></div>
     <p class="lead">เพื่อให้เห็นภาพว่า "จ่ายใคร–จ่ายตอนไหน" ไม่ปนกัน ทุกแนวทางคิดบนโครงเดียวกันนี้</p>
     <div class="buckets">
-      <div class="bucket"><div class="bn">1</div><h3>ค่าพัฒนา / บริการ</h3><div class="pay">จ่ายให้ IT TripForge</div><ul><li>ออกแบบ–ตั้งค่า–ติดตั้ง</li><li>ย้ายข้อมูล + สอนใช้งาน</li><li>ดูแล / ประกันงาน</li></ul></div>
+      <div class="bucket"><div class="bn">1</div><h3>ค่าพัฒนา / บริการ</h3><div class="pay">จ่ายให้ MCH Consultant &amp; Solution</div><ul><li>ออกแบบ–ตั้งค่า–ติดตั้ง</li><li>ย้ายข้อมูล + สอนใช้งาน</li><li>ดูแล / ประกันงาน</li></ul></div>
       <div class="bucket"><div class="bn">2</div><h3>บริการรายเดือน</h3><div class="pay">ลูกค้าจ่ายผู้ให้บริการตรง</div><ul><li>ค่า POS รายเดือน (Wongnai ฯลฯ)</li><li>ตรวจสลิป slipOK / EasySlip</li><li>Hosting (กรณี open-source)</li></ul></div>
       <div class="bucket"><div class="bn">3</div><h3>ฮาร์ดแวร์</h3><div class="pay">ซื้อครั้งเดียว</div><ul><li>เครื่อง POS / จอลูกค้า</li><li>เครื่องพิมพ์ครัว + ลิ้นชัก</li><li>จอ KDS / จุดรับอาหารดาดฟ้า</li></ul></div>
     </div>
@@ -404,7 +442,7 @@
     <div class="grid3">
       <div class="panel tr"><div class="ghead"><span class="gico">⚡</span><h3>อยากเร็ว &amp; เนียน</h3></div><p style="font-size:.92rem;color:var(--dim);line-height:1.55">เลือก <b class="cop">Wongnai</b> — Order &amp; Pay จ่ายก่อนในตัว, โต๊ะ+KDS ครบ พร้อมเปิดร้านเร็วที่สุด</p></div>
       <div class="panel tc"><div class="ghead"><span class="gico">💰</span><h3>งบจำกัด</h3></div><p style="font-size:.92rem;color:var(--dim);line-height:1.55">เลือก <b class="cop">GPOS</b> — ซอฟต์แวร์ฟรี ได้ E-menu + จ่ายก่อน ครบกระบวนการหลักในงบประหยัด</p></div>
-      <div class="panel tc"><div class="ghead"><span class="gico">🔑</span><h3>อยากเป็นเจ้าของข้อมูล</h3></div><p style="font-size:.92rem;color:var(--dim);line-height:1.55">ต่อยอด <b class="cop">POSPOS เดิม</b> หรือ <b class="cop">Loyverse</b> (API เปิด) — ทำแดชบอร์ด/สะสมแต้มเองได้ *เคลียร์ KDS-via-API ของ Loyverse ก่อน</p></div>
+      <div class="panel tc"><div class="ghead"><span class="gico">🔑</span><h3>อยากเป็นเจ้าของข้อมูล</h3></div><p style="font-size:.92rem;color:var(--dim);line-height:1.55">ต่อยอด <b class="cop">POSPOS เดิม</b> หรือ <b class="cop">Loyverse</b> (ระบบรับ-ส่งข้อมูล/API เปิด) — ทำแดชบอร์ด/สะสมแต้มเองได้ *เคลียร์เรื่อง KDS ของ Loyverse ก่อน</p></div>
     </div>
     <div class="rec-bar">มุมมองเรา: ถ้าให้คุ้มที่สุดสำหรับ flow "จ่ายก่อน → ครัว → ดาดฟ้า" คือ <b>Wongnai</b> (พร้อมใช้) หรือ <b>GPOS</b> (ประหยัด) — ส่วน "ต่อยอด POSPOS เดิม" คุ้มถ้าอยากลงทุนน้อยและคุมข้อมูลเอง</div>
   </section>
@@ -418,16 +456,23 @@
       <div class="pstep"><div class="pn">3</div><h3>ติดตั้งทดลอง</h3><p>ตั้งค่า + ทดสอบ flow จริงหน้าร้าน</p></div>
       <div class="pstep"><div class="pn">4</div><h3>เปิดใช้ + เทรน</h3><p>สอนทีม + ดูแลหลังเปิดใช้</p></div>
     </div>
-    <div style="margin-top:5vh;text-align:center">
+    <div style="margin-top:4vh;text-align:center">
       <span class="script" style="font-size:1.8rem">have a good vibes every day…</span>
-      <div class="contact"><span>IT TripForge</span><span>·</span><span>it.tripforge.co@gmail.com</span></div>
+      <div class="contact-card">
+        <div class="cc-name">MCH Consultant &amp; Solution</div>
+        <div class="cc-rows">
+          <span>✉ info.mchsac@gmail.com</span>
+          <span>☎ 083-184-4160</span>
+          <span>🌐 www.mch-sac.site</span>
+        </div>
+      </div>
     </div>
   </section>
 
 </div>
 
 <div class="foot">
-  <span class="brand-f">Hereao × IT TripForge</span>
+  <span class="brand-f">Hereao × MCH Consultant &amp; Solution</span>
   <div class="nav">
     <button id="prev" aria-label="ก่อนหน้า">‹</button>
     <span class="pager"><span id="cur">1</span> / <span id="tot">15</span></span>
@@ -453,12 +498,22 @@
     if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
     if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
   });
-  document.getElementById('deck').addEventListener('click',e=>{
+  const deck=document.getElementById('deck');
+  let tsx=0,tsy=0,swiped=false;
+  deck.addEventListener('touchstart',e=>{const t=e.changedTouches[0];tsx=t.clientX;tsy=t.clientY;swiped=false;},{passive:true});
+  deck.addEventListener('touchend',e=>{
+    const t=e.changedTouches[0],dx=t.clientX-tsx,dy=t.clientY-tsy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;dx<0?next():prev();}
+  },{passive:true});
+  deck.addEventListener('click',e=>{
     if(e.target.closest('.nav'))return;
-    (e.clientX>window.innerWidth/2)?next():prev();
+    if(swiped){swiped=false;return;}
+    const x=e.clientX,w=window.innerWidth;
+    if(x<w*0.2)prev(); else if(x>w*0.8)next();
   });
+  document.querySelectorAll('.eb-prev').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();prev();}));
+  document.querySelectorAll('.eb-next').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();next();}));
   show(0);
 </script>
 </body>
 </html>
-
